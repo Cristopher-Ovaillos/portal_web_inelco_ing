@@ -1,10 +1,10 @@
 import { Typography } from '@mui/material';
 
-export const handle = { titulo: 'Portal de Soporte' };
+export const handle = { titulo: 'Portal de Soporte' }; //el h1
 
 export function meta() {
   return [{ title: 'Inicio · Inelco Soporte' }];
-}
+}//titulo de la pestaña
 
 export default function Inicio() {
   return (

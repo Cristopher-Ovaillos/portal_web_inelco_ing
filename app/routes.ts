@@ -17,9 +17,9 @@ import { type RouteConfig, index, layout, route } from '@react-router/dev/routes
 export default [
   layout('shared/layout/AppLayout.tsx', [
     index('shared/layout/Inicio.tsx'),
-    route('consultas/nueva', 'modules/consultas/pages/CrearConsultaPage.tsx'),
-    route('clientes/nuevo', 'modules/clientes/pages/AltaClientePage.tsx'),
-    route('equipo', 'modules/empleados/pages/GestionEquipoPage.tsx'),
+    //route('consultas/nueva', 'modules/consultas/pages/CrearConsultaPage.tsx'),
+    //route('clientes/nuevo', 'modules/clientes/pages/AltaClientePage.tsx'),
+    //route('equipo', 'modules/empleados/pages/GestionEquipoPage.tsx'),
   ]),
   
 ] satisfies RouteConfig;
