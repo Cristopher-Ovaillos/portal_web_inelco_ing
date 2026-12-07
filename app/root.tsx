@@ -80,8 +80,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-//antes App solo pintaba la ruta activa. Ahora la envolvemos con las dos piezas nuevas:
-//- TanStack por fuera (datos) y MUI por dentro (estilos), de modo que cualquier pantalla pueda usar las dos sin configurar nada extra. react-router sigue haciendo lo suyo con <Outlet />.
+//antes App solo pintaba la ruta activa. Ahora la envolvemos con tres piezas, de afuera hacia adentro:
+//- Auth0 (sesion), TanStack (datos) y MUI (estilos), de modo que cualquier pantalla pueda usar las tres sin configurar nada extra. react-router sigue haciendo lo suyo con <Outlet />.
+//Auth0 va por fuera para que lo que esta adentro pueda preguntar quien inicio sesion (useAuth0). Por ahora solo lo usa el boton de sesion; los pedidos a la API todavia no mandan el token.
 // export default function App() {
 //   return <Outlet />;
 // }
@@ -90,9 +91,13 @@ export default function App() {
   const [queryClient] = useState(
     () => new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 60_000 } } }),
   );
-  // las props sirven para "inyectar" cosas. QueryClientProvider recibe `client` y
-  //ThemeProvider recibe `theme`; cada uno los reparte a todos sus hijos por contexto, asi ningun
-  //componente de abajo tiene que pasarse el cache ni el tema de mano en mano (prop drilling).
+  // las props sirven para "inyectar" cosas. cada Provider recibe lo suyo y lo reparte a todos sus hijos
+  //por contexto, asi ningun componente de abajo tiene que pasarse la sesion, el cache ni el tema de mano en mano (prop drilling):
+  //- Auth0Provider recibe `domain` (de que tenant es), `clientId` (que aplicacion pide el login) y `authorizationParams`:
+  //    redirect_uri es a donde vuelve la persona despues de iniciar sesion y tiene que estar en las URLs permitidas de Auth0;
+  //    audience es la API para la que se pide acceso: tiene que ser el Identifier de la API en Auth0 (https://api.inelco), escrito igual.
+  //- QueryClientProvider recibe `client` y ThemeProvider recibe `theme`.
+  //window se puede usar porque ssr esta en false: App corre solo en el navegador.
   return (
     <Auth0Provider
       domain={env.VITE_AUTH0_DOMAIN}
