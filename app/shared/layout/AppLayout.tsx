@@ -16,6 +16,7 @@
 import { NavLink, Outlet, useMatches } from "react-router";
 import { Box, Typography } from "@mui/material";
 import { boolean } from "zod";
+import BotonSesion from "../components/BotonSesion";
 
 type Handle = { titulo?: string }; //evitamos q las paginas definan sin un tipo, define lo que vamos a esperar de cada pagina
 //mas q nada porque reactrouter lo tiparia como unknown.
@@ -86,6 +87,8 @@ export default function AppLayout() {
             </Box>
           ))}
         </Box>
+        {/* el nav tiene ml auto y se va a la derecha, el boton de sesion queda pegado a su lado */}
+        <BotonSesion />
       </Box>
       <Box component="main" sx={{ p: { xs: 2, md: 3 }, maxWidth: 1000 }}>
         <Outlet />
