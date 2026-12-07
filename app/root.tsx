@@ -24,6 +24,12 @@ import type { Route } from "./+types/root";
 
 //tema  centralizado en shared/theme y se exporta como `theme` (minuscula).
 import { theme } from "./shared/theme/theme";
+//uso de auth0, para que cualqueir patnalla pueda preguntas si hay una sesion iniciado o cualquier tora cosa debemos configurar la libreria Auth0 una sola vez entocnes vamos encapsular la aplicacion 
+//con Auth0Provider, lo que permite que recibamos la configuracion de auth0 y poder repartirlo a todos los componentes que esten dentro por contexto, necesitamos envolver la aplicacion
+import { Auth0Provider } from "@auth0/auth0-react";
+import { env } from "./shared/config/env";
+
+
 
 //antes se cargaba app.css. Ahora los estilos base los pone MUI (CssBaseline + theme),
 
@@ -88,14 +94,26 @@ export default function App() {
   //ThemeProvider recibe `theme`; cada uno los reparte a todos sus hijos por contexto, asi ningun
   //componente de abajo tiene que pasarse el cache ni el tema de mano en mano (prop drilling).
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <Outlet />
-      </ThemeProvider>
-    </QueryClientProvider>
+    <Auth0Provider
+      domain={env.VITE_AUTH0_DOMAIN}
+      clientId={env.VITE_AUTH0_CLIENT_ID}
+      authorizationParams={{
+        redirect_uri: window.location.origin,
+        audience: env.VITE_AUTH0_AUDIENCE,
+      }}
+    >
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <Outlet />
+        </ThemeProvider>
+      </QueryClientProvider>
+    </Auth0Provider>
   );
 }
+
+
+
 
 //es lo que se ve unos instantes mientras la app termina de cargar en el navegador.
 export function HydrateFallback() {
