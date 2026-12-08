@@ -16,6 +16,10 @@ WORKDIR /app
 ARG VITE_USERS_API_URL
 ARG VITE_TICKETS_API_URL
 ARG VITE_CHAT_API_URL
+# las VITE_ se incorporan al codigo en el build: si falta alguna, env.ts falla al arrancar el portal
+ARG VITE_AUTH0_DOMAIN
+ARG VITE_AUTH0_CLIENT_ID
+ARG VITE_AUTH0_AUDIENCE
 RUN npm run build
 
 FROM node:24-alpine
