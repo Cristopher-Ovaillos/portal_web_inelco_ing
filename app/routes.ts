@@ -1,31 +1,26 @@
-/**
- * asi estaba antes
- * 
-* import { type RouteConfig, index } from "@react-router/dev/routes";
-*
-* export default [index("routes/home.tsx")] satisfies RouteConfig;
-*/
-
-
-//este archivo es post piezas conectadas 
-//lo que necesitamos es decirle a la app en q url vive cada pantalla y compartir la misma cabecera
-
 import { type RouteConfig, index, layout, route } from '@react-router/dev/routes';
 
-//unimos cada url con el archivo de su pagina
-//esto lo hacemos por usamos la screaming architecture, donde buscamos que sea por modulo y cada modulo no accesa a otro porque si
+// cada url apunta a la pagina de su modulo (screaming architecture). todo lo que esta dentro de layout
+// se dibuja en el outlet de AppLayout, que pone la barra oscura. route(url, archivo) une la url con su pagina.
+// las pantallas que piden sesion van dentro de RequiereSesion, que las deja pasar solo con la sesion iniciada
 export default [
   layout('shared/layout/AppLayout.tsx', [
-    index('shared/layout/Inicio.tsx'),
-    //route('consultas/nueva', 'modules/consultas/pages/CrearConsultaPage.tsx'),
-    //route('clientes/nuevo', 'modules/clientes/pages/AltaClientePage.tsx'),
-    //route('equipo', 'modules/empleados/pages/GestionEquipoPage.tsx'),
+    index('modules/invitados/pages/InicioPage.tsx'),
+    route('conversacion/:codigo', 'modules/invitados/pages/ConversacionInvitadoPage.tsx'),
+    layout('shared/layout/RequiereSesion.tsx', [
+      route('consultas', 'modules/consultas/pages/MisConsultasPage.tsx'),
+      route('consultas/nueva', 'modules/consultas/pages/CrearConsultaPage.tsx'),
+      route('consultas/:id', 'modules/consultas/pages/DetalleConsultaPage.tsx'),
+      route('dashboard', 'modules/reportes/pages/DashboardPage.tsx'),
+      route('soluciones', 'modules/soluciones/pages/SolucionesPage.tsx'),
+      route('equipo', 'modules/equipo/pages/EquipoPage.tsx'),
+      route('clientes', 'modules/clientes/pages/ClientesPage.tsx'),
+      route('catalogos', 'modules/catalogos/pages/CatalogosPage.tsx'),
+      route('perfil', 'modules/perfil/pages/PerfilPage.tsx'),
+      route('supervision', 'modules/consultas/pages/SupervisionPage.tsx'),
+      route('cola', 'modules/consultas/pages/ColaPage.tsx'),
+      route('resueltas', 'modules/consultas/pages/ResueltasPage.tsx'),
+      route('calificaciones', 'modules/reportes/pages/CalificacionesPage.tsx'),
+    ]),
   ]),
-  
 ] satisfies RouteConfig;
-//regla es route(url, archivo) - une la url y el archivo de pagina
-//route config lo que se importa, es un tipo con satisfies lo que hace typescript es co mprobar q la lista tenga la forma correcta sin cambiar el tipo
-//lo que buscamos es exportar una lista, para reactrouter lo lea al arrancar. 
-//todo lo queesta dentro de layout se dibuja dentro del outlet de applayout 
-
-// Cada URL apunta a la pagina de su módulo.
