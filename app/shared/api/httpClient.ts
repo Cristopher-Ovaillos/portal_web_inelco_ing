@@ -18,6 +18,7 @@ export class ApiError extends Error{
 export const servicios = {
   users: env.VITE_USERS_API_URL,
   tickets: env.VITE_TICKETS_API_URL,
+  chat: env.VITE_CHAT_API_URL,
 };
 
 
