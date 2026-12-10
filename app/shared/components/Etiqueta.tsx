@@ -1,11 +1,12 @@
-import { Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 
 type Color = 'error' | 'warning' | 'info' | 'success' | 'text.secondary';
 
 // estado y prioridad se dicen con la palabra; el color solo acompaña
-function Etiqueta({ texto, color }: { texto: string; color: Color }) {
+function Etiqueta({ texto, color, conPunto = false }: { texto: string; color: Color; conPunto?: boolean }) {
   return (
-    <Typography component="span" sx={{ fontSize: 14, fontWeight: 600, color: color === 'text.secondary' ? color : `${color}.main` }}>
+    <Typography component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.875, fontSize: 15, fontWeight: 600, color: color === 'text.secondary' ? color : `${color}.main` }}>
+      {conPunto && <Box component="span" aria-hidden="true" sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: 'currentColor', flex: 'none' }} />}
       {texto}
     </Typography>
   );
@@ -34,7 +35,7 @@ const estados: Record<string, { texto: string; color: Color }> = {
 
 export function EtiquetaEstado({ estado }: { estado: string }) {
   const datos = estados[estado] ?? { texto: estado, color: 'text.secondary' as Color };
-  return <Etiqueta texto={datos.texto} color={datos.color} />;
+  return <Etiqueta texto={datos.texto} color={datos.color} conPunto />;
 }
 
 const estadosSolucion: Record<string, { texto: string; color: Color }> = {

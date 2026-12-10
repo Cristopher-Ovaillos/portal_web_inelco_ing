@@ -1,26 +1,26 @@
-:root { font-family: Arial, Helvetica, sans-serif; color: #242a31; background: #f4f5f4; }
+:root { --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-family: 'Barlow', 'Segoe UI', sans-serif; color: #242a31; background: #f4f5f4; }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1 { font-family: var(--font-display); }
 a { color: inherit; }
 .portal { min-height: 100vh; background: #f4f5f4; }
 .portal-header { min-height: 68px; background: #20272d; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(20px, 3vw, 48px); border-bottom: 3px solid #bd2925; }
-.portal-brand { display: flex; align-items: center; gap: 22px; text-decoration: none; font-size: 13px; letter-spacing: .04em; white-space: nowrap; }
+.portal-brand { display: flex; align-items: center; gap: 22px; text-decoration: none; font-size: 14px; white-space: nowrap; }
 .portal-brand img { display: block; width: 112px; max-height: 34px; }
 .portal-brand span { border-left: 1px solid #677078; padding-left: 22px; color: #d8dfe0; }
 .portal-session { min-width: 0; }
 .portal-body { max-width: 1200px; margin: auto; }
 .portal-body--signed { display: grid; grid-template-columns: clamp(240px, 19vw, 280px) minmax(0, 1fr); max-width: none; min-height: calc(100vh - 68px); }
 .portal-nav { background: #e9eceb; border-right: 1px solid #d6dbda; padding: 31px 14px 32px clamp(20px, 3vw, 48px); display: flex; flex-direction: column; gap: 3px; }
-.portal-nav-label { font-size: 10px !important; font-weight: 700 !important; letter-spacing: .13em !important; color: #667078; padding: 0 12px 12px; }
-.portal-nav-link { display: block; border-radius: 4px; padding: 10px 12px; text-decoration: none; font-size: 13px; line-height: 1.25; color: #34404a; border-left: 3px solid transparent; }
+.portal-nav-label { font-size: 13px !important; font-weight: 600 !important; color: #667078; padding: 0 12px 14px; }
+.portal-nav-link { display: block; border-radius: 4px; padding: 10px 12px; text-decoration: none; font-size: 15px; line-height: 1.25; color: #34404a; transition: background-color .15s; }
 .portal-nav-link:hover { background: #dde2e0; }
-.portal-nav-link.is-active { background: #fff; border-left-color: #bd2925; color: #8e1d1a; font-weight: 700; box-shadow: 0 1px 3px #19222810; }
-.portal-main { min-width: 0; width: 100%; padding: 30px clamp(20px, 3vw, 48px) 72px; }
+.portal-nav-link.is-active { background: #fff; color: #1d252b; font-weight: 600; box-shadow: inset 0 0 0 1px #cdd3d1; }
+.portal-main { min-width: 0; width: 100%; padding: 40px clamp(20px, 3vw, 48px) 80px; }
 .portal-initial-loading { color: #667078; font-size: 14px; }
 .portal-main-content { max-width: 1440px; min-width: 0; }
-.portal-page-heading { margin-bottom: 27px; border-bottom: 1px solid #d7dcda; padding-bottom: 17px; }
-.portal-eyebrow { font-size: 10px !important; font-weight: 700 !important; letter-spacing: .14em !important; color: #9b2522; margin-bottom: 5px !important; }
-.portal-page-heading h1 { font-size: clamp(24px, 2.5vw, 31px); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+.portal-page-heading { margin-bottom: 32px; border-bottom: 1px solid #d7dcda; padding-bottom: 16px; }
+.portal-page-heading h1 { margin: 0; font-size: clamp(30px, 3.2vw, 42px); font-weight: 700; line-height: 1.05; }
 @media (max-width: 950px) {
   .portal-header { padding: 12px 16px; min-height: 60px; }
   .portal-brand { gap: 10px; }
@@ -28,8 +28,7 @@ a { color: inherit; }
   .portal-body--signed { display: block; }
   .portal-nav { flex-direction: row; overflow-x: auto; gap: 4px; padding: 8px 12px; border-right: 0; border-bottom: 1px solid #d6dbda; }
   .portal-nav-label { display: none; }
-  .portal-nav-link { flex: none; white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; padding: 9px 11px; }
-  .portal-nav-link.is-active { border-bottom-color: #bd2925; }
+  .portal-nav-link { flex: none; white-space: nowrap; padding: 9px 12px; }
   .portal-main { padding: 24px 16px 56px; }
 }
 @media (max-width: 520px) {

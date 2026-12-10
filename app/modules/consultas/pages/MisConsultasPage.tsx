@@ -44,11 +44,11 @@ export default function MisConsultasPage() {
 
   return (
     <>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 2, flexWrap: 'wrap' }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 3, flexWrap: 'wrap' }}>
         <Box sx={{ color: 'text.secondary', fontSize: 14 }}>Seguí tus casos y continuá la conversación desde cada consulta.</Box>
         <Button variant="contained" component={Link} to="/consultas/nueva">Nueva consulta</Button>
       </Box>
-      <Box role="search" sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', mb: 2 }}>
+      <Box role="search" sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', mb: 3 }}>
         <TextField
           size="small"
           placeholder="Buscar por descripción"
@@ -99,7 +99,7 @@ export default function MisConsultasPage() {
         )
       )}
       {consultas.data && consultas.data.consultas.length > 0 && (
-        <Box sx={{ display: 'grid', gap: 1.5 }}>
+        <Box sx={{ display: 'grid', gap: 2 }}>
           {consultas.data.consultas.map((consulta) => (
             <TarjetaConsulta key={consulta.id} consulta={consulta} tecnico={consulta.empleado_id ? nombres.data?.porEmpleado[consulta.empleado_id] : undefined} />
           ))}

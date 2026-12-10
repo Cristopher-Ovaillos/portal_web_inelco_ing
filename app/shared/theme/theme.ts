@@ -12,7 +12,11 @@ export const theme = createTheme({
         text: { primary: '#242A31', secondary: '#5B656D' },
         background: { default: '#F4F5F4', paper: '#FFFFFF' },
     },
-    typography: { fontFamily: 'Arial, Helvetica, sans-serif' },
+    typography: {
+        fontFamily: "'Barlow', 'Segoe UI', sans-serif",
+        fontSize: 15,
+        button: { fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: '1.0625rem', fontWeight: 600, letterSpacing: '0.02em' },
+    },
     shape: { borderRadius: 5 },
     components: {
         MuiButton: {
@@ -22,7 +26,8 @@ export const theme = createTheme({
         MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
         MuiCard: { styleOverrides: { root: { border: '1px solid #DDE2DF', boxShadow: '0 2px 8px #25313A0A' } } },
         MuiOutlinedInput: { styleOverrides: { notchedOutline: { borderColor: '#AAB4B8' } } },
-        MuiTableCell: { styleOverrides: { root: { fontVariantNumeric: 'tabular-nums', borderColor: '#E2E6E4', paddingTop: 12, paddingBottom: 12 } } },
+        MuiTableCell: { styleOverrides: { root: { fontVariantNumeric: 'tabular-nums', borderColor: '#E2E6E4', paddingTop: 14, paddingBottom: 14 }, head: { fontWeight: 600, color: '#5B656D' } } },
+        MuiTab: { styleOverrides: { root: { textTransform: 'none', fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: '1.15rem', fontWeight: 600, letterSpacing: '0.02em' } } },
     },
 
 });

@@ -22,12 +22,11 @@ export default function InicioPage() {
   }
 
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) minmax(0, 1.4fr)' }, gap: { xs: 3, lg: 5 }, alignItems: 'start' }}>
-      <Box component="section" sx={{ minWidth: 0, pt: { lg: 2 } }}>
-        <Typography sx={{ color: 'primary.dark', fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', mb: 1.5 }}>INELCO INGENIERÍA</Typography>
-        <Typography component="h2" sx={{ fontSize: { xs: 24, sm: 30 }, fontWeight: 700, lineHeight: 1.2, mb: 2 }}>Soporte para tus instalaciones</Typography>
-        <Typography color="text.secondary" sx={{ lineHeight: 1.6, mb: 2 }}>Desde este portal podés consultar al equipo de Inelco Ingeniería. Si ya sos cliente, iniciá sesión para reportar fallas técnicas y seguir tus casos.</Typography>
-        <Typography color="text.secondary" sx={{ lineHeight: 1.6 }}>Si necesitás información comercial, completá el formulario. No hace falta crear una cuenta.</Typography>
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) minmax(0, 1.4fr)' }, gap: { xs: 4, lg: 8 }, alignItems: 'start', pt: { xs: 1, lg: 3 } }}>
+      <Box component="section" sx={{ minWidth: 0 }}>
+        <Typography component="h1" sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: 48, sm: 64 }, fontWeight: 700, lineHeight: 1, mb: 3 }}>Soporte para tus instalaciones</Typography>
+        <Typography sx={{ fontSize: 18, lineHeight: 1.5, mb: 2, maxWidth: 460 }}>Consultá al equipo de Inelco Ingeniería. Si ya sos cliente, iniciá sesión para reportar fallas técnicas y seguir tus casos.</Typography>
+        <Typography color="text.secondary" sx={{ lineHeight: 1.6, maxWidth: 460 }}>Si necesitás información comercial, completá el formulario. No hace falta crear una cuenta.</Typography>
       </Box>
       <Box sx={{ minWidth: 0 }}>
         <FormularioComercial />

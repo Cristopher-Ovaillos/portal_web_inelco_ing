@@ -20,9 +20,9 @@ function aTexto(fecha: Date) {
 
 function Indicador({ titulo, valor }: { titulo: string; valor: string }) {
   return (
-    <Paper variant="outlined" sx={{ p: 2 }}>
-      <Typography color="text.secondary" sx={{ fontSize: 14 }}>{titulo}</Typography>
-      <Typography sx={{ fontSize: 24, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{valor}</Typography>
+    <Paper variant="outlined" sx={{ p: 2.5 }}>
+      <Typography color="text.secondary" sx={{ fontSize: 14, mb: 0.5 }}>{titulo}</Typography>
+      <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: 38, fontWeight: 700, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' }}>{valor}</Typography>
     </Paper>
   );
 }

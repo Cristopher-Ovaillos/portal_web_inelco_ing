@@ -14,6 +14,8 @@ export default function AppLayout() {
     .find(Boolean) ?? 'Portal de soporte';
   const titulo = pathname === '/' && (cargando || autenticado) ? 'Portal de soporte' : tituloDeRuta;
   const items = sesion ? menuDe(sesion, tiene) : [];
+  // la portada publica arma su propio encabezado: repetir aqui el titulo de la pagina lo diria dos veces
+  const esPortada = pathname === '/';
 
   return (
     <Box className="portal">
@@ -27,7 +29,7 @@ export default function AppLayout() {
       <Box className={sesion ? 'portal-body portal-body--signed' : 'portal-body'}>
         {sesion && (
           <Box component="nav" aria-label="Menú principal" className="portal-nav">
-            <Typography className="portal-nav-label">ESPACIO DE TRABAJO</Typography>
+            <Typography className="portal-nav-label">Espacio de trabajo</Typography>
             {items.map((item) => {
               const activo = item.activoEn ? item.activoEn(pathname) : pathname.startsWith(item.to);
               return <Link key={item.to} to={item.to} className={`portal-nav-link${activo ? ' is-active' : ''}`}
@@ -37,10 +39,11 @@ export default function AppLayout() {
         )}
         <Box component="main" className="portal-main" id="contenido">
           <Box className="portal-main-content">
-            <Box className="portal-page-heading">
-              <Typography component="p" className="portal-eyebrow">INELCO / SOPORTE</Typography>
-              <Typography component="h1">{titulo}</Typography>
-            </Box>
+            {!esPortada && (
+              <Box className="portal-page-heading">
+                <Typography component="h1">{titulo}</Typography>
+              </Box>
+            )}
             <Outlet />
           </Box>
         </Box>
